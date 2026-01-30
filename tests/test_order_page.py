@@ -25,7 +25,7 @@ class TestOrder:
             data['color'],
             data['comment']
         )
-        assert 'Заказ оформлен' in page.get_success_status()
+        assert page.is_success_status_displayed()
 
     @allure.title('Проверка заказа через нижнюю кнопку')
     def test_order_from_bottom_button(self, driver):
@@ -44,7 +44,7 @@ class TestOrder:
             data['color'],
             data['comment']
         )
-        assert 'Заказ оформлен' in page.get_success_status()
+        assert page.is_success_status_displayed() 
 
     @allure.title('Проверка перехода на главную страницу через логотип Самоката')
     def test_scooter_logo(self, driver):

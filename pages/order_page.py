@@ -82,9 +82,8 @@ class OrderPage(BasePage):
         self.click_with_scroll(AboutOrderLocators.YES_BUTTON)
 
     @allure.step('Получение информации о успешном заказе')
-    def get_success_status(self):
-        element = self.wait_for_element_visible(AboutOrderLocators.SUCCESS_ORDER)
-        return element.text
+    def is_success_status_displayed(self):
+        return self.wait_for_element_visible(AboutOrderLocators.SUCCESS_ORDER)
 
     @allure.step('Нажатие на логотип Яндекса')
     def click_on_ya_logo(self):
